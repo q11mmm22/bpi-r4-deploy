@@ -32,14 +32,6 @@ board_tree() {
 board_packages() {
 	[ "$VARIANT" = standard ] || return 0
 	\cp -r "$REPO/common/packages/luci-app-wifimgr" feeds/luci/applications/luci-app-wifimgr
-
-	# Keep the existing feeds first so their package definitions take priority.
-	[ -f feeds.conf ] || \cp feeds.conf.default feeds.conf
-	cat >> feeds.conf <<'EOF'
-
-src-git passwall_packages https://github.com/Openwrt-Passwall/openwrt-passwall-packages.git;main
-src-git passwall2 https://github.com/Openwrt-Passwall/openwrt-passwall2.git;main
-EOF
 }
 
 board_after_feeds() {
@@ -47,11 +39,6 @@ board_after_feeds() {
 }
 
 board_config() {
-	if [ "$VARIANT" = standard ] && ! grep -Fxq 'CONFIG_PACKAGE_luci-app-passwall2=y' .config; then
-		echo "PassWall2 is missing from the resolved OpenWrt configuration" >&2
-		return 1
-	fi
-
 	# The OpenWrt SDK is per target, so it covers the Pro 8X too
 	# (published as release-sdk).
 	[ "$VARIANT" = standard ] && echo "CONFIG_SDK=y" >> .config

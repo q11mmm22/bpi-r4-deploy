@@ -800,7 +800,7 @@ function wizardCountry(onDone, data) {
             ['KR','Korea'],['NL','Netherlands'],['NO','Norway'],['NZ','New Zealand'],['PL','Poland'],
             ['PT','Portugal'],['RU','Russia'],['SE','Sweden'],['SK','Slovakia'],['TR','Turkey'],
             ['TW','Taiwan'],['US','United States']];
-        var curCountry = (data && data.radios && data.radios[0]) ? (data.radios[0].country || 'CZ') : 'CZ';
+        var curCountry = (data && data.radios && data.radios[0]) ? (data.radios[0].country || 'US') : 'US';
         var countrySel = selectEl(COUNTRIES, curCountry);
         var applyDiv   = node('div', {});
 

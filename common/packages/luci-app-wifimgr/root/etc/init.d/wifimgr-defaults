@@ -29,12 +29,12 @@ boot() {
 	done
 	uci -q show wireless 2>/dev/null | grep -q '=wifi-iface' || return 0
 
-	# Country: factory default is US (kernel regdb). Force CZ on this first run.
+	# Set the US regulatory domain on first boot.
 	# Safe to set unconditionally - the applied sentinel below stops this service
 	# from ever running again, so an upgraded device keeps the user's country.
-	uci set wireless.radio0.country='CZ'
-	uci set wireless.radio1.country='CZ'
-	uci set wireless.radio2.country='CZ'
+	uci set wireless.radio0.country='US'
+	uci set wireless.radio1.country='US'
+	uci set wireless.radio2.country='US'
 
 	# On factory interfaces only: set default password + encryption + rename SSID.
 	# Factory SSIDs are MT76_AP_MLD and OpenWrt (or OpenWrt-Nxxxx / OpenWrt-2g...).

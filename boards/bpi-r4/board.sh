@@ -40,6 +40,10 @@ board_after_feeds() {
 }
 
 board_config() {
+	if ! grep -Fxq 'CONFIG_PACKAGE_luci-app-dockerman=y' .config; then
+		echo "Dockerman is missing from the resolved OpenWrt configuration" >&2
+		return 1
+	fi
 	if [ "$VARIANT" = standard ] && ! grep -Fxq 'CONFIG_PACKAGE_tachyon=y' .config; then
 		echo "Tachyon is missing from the resolved OpenWrt configuration" >&2
 		return 1

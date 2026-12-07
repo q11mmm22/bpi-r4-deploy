@@ -44,6 +44,10 @@ board_config() {
 		echo "Tachyon is missing from the resolved OpenWrt configuration" >&2
 		return 1
 	fi
+	if [ "$VARIANT" = standard ] && ! grep -Fxq 'CONFIG_PACKAGE_radicale3=y' .config; then
+		echo "Radicale is missing from the resolved OpenWrt configuration" >&2
+		return 1
+	fi
 
 	# The OpenWrt SDK is per target, so it covers the Pro 8X too
 	# (published as release-sdk).

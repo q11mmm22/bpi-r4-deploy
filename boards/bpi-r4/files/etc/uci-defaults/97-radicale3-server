@@ -1,0 +1,11 @@
+#!/bin/sh
+
+set -e
+
+[ -f /etc/config/radicale3 ] || exit 0
+uci -q get radicale3.server >/dev/null && exit 0
+
+uci set radicale3.server=section
+uci add_list 'radicale3.server.host=0.0.0.0:5232'
+uci set radicale3.server.ssl=0
+uci commit radicale3

@@ -1,0 +1,13 @@
+#!/bin/sh
+
+set -e
+
+for name in router.lan radicale.lan; do
+	uci -q del_list "dhcp.lan.interface_name=$name" || true
+	uci add_list "dhcp.lan.interface_name=$name"
+done
+
+uci set dhcp.proxmox_lan=domain
+uci set dhcp.proxmox_lan.name=proxmox.lan
+uci set dhcp.proxmox_lan.ip=192.168.1.173
+uci commit dhcp
